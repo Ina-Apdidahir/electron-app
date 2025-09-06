@@ -1,0 +1,32 @@
+{
+  "name": "electron-monorepo-crud",
+  "version": "1.0.0",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:next": "cd frontend && npm run build",
+    "build:app": "npm run build:next && electron-builder"
+  },
+  "dependencies": {
+    
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.yourcompany.electron-monorepo-crud",
+    "productName": "Electron MERN CRUD",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "backend/**/*",
+      "electron/**/*",
+      "frontend/package.json",
+      "frontend/next.config.js",
+      "frontend/tailwind.config.js",
+      "frontend/.next/**/*"
+    ]
+  }
+}
